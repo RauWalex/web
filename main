@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reglamento Interactivo de Fútbol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Cool & Sporty (Tailwind Slate, White, Emerald) -->
+    <!-- Application Structure Plan: A single-page application with a fixed sidebar navigation for desktop and a top bar for mobile. This thematic, non-linear structure allows users to instantly access specific rule categories (e.g., 'Finanzas', 'Sanciones') without scrolling through irrelevant information, significantly improving usability over a linear document. The main content area dynamically updates via JavaScript, showing only the selected category. -->
+    <!-- Visualization & Content Choices: The report is text-based, so the focus is on clear information architecture. Goal: Organize/Inform. Method: Thematic sections controlled by interactive navigation. Interaction: Click-to-reveal content panels. Justification: Modern, app-like experience that's faster to navigate than a static document. The 'Sanciones' section will use a simple, 3-step visual progression created with HTML/Tailwind to clarify the consequences of infractions. Library: Vanilla JS for interaction. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-link.active {
+            background-color: #10b981;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .content-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="min-h-screen flex flex-col lg:flex-row">
+        <header class="lg:hidden bg-white shadow-md p-4 flex justify-between items-center sticky top-0 z-10">
+            <h1 class="text-xl font-bold text-slate-700">Reglamento del Grupo</h1>
+            <select id="mobile-nav" class="bg-slate-100 border border-slate-300 rounded-md p-2 text-slate-700">
+                <option value="home">Inicio</option>
+                <option value="respeto">1. Respeto</option>
+                <option value="organizacion">2. Organización</option>
+                <option value="finanzas">3. Finanzas</option>
+                <option value="equipos">4. Equipos</option>
+                <option value="actitud">5. Actitud</option>
+                <option value="uso-grupo">6. Uso del Grupo</option>
+                <option value="sanciones">7. Sanciones</option>
+                <option value="invitados">8. Invitados</option>
+            </select>
+        </header>
+
+        <aside class="hidden lg:block w-64 bg-white shadow-lg p-6 flex-shrink-0">
+            <div class="sticky top-6">
+                <h1 class="text-2xl font-bold text-slate-700 mb-8">Reglamento</h1>
+                <nav id="desktop-nav" class="space-y-2">
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg font-medium text-slate-600 hover:bg-slate-200 active" data-target="home">
+                        <span class="mr-3 text-lg">🏠</span> Inicio
+                    </a>
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg font-medium text-slate-600 hover:bg-slate-200" data-target="respeto">
+                        <span class="mr-3 text-lg">🤝</span> Respeto
+                    </a>
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg font-medium text-slate-600 hover:bg-slate-200" data-target="organizacion">
+                        <span class="mr-3 text-lg">📅</span> Organización
+                    </a>
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg font-medium text-slate-600 hover:bg-slate-200" data-target="finanzas">
+                        <span class="mr-3 text-lg">💰</span> Finanzas
+                    </a>
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg font-medium text-slate-600 hover:bg-slate-200" data-target="equipos">
+                        <span class="mr-3 text-lg">👕</span> Equipos
+                    </a>
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg font-medium text-slate-600 hover:bg-slate-200" data-target="actitud">
+                        <span class="mr-3 text-lg">🧘‍♂️</span> Actitud
+                    </a>
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg font-medium text-slate-600 hover:bg-slate-200" data-target="uso-grupo">
+                        <span class="mr-3 text-lg">📢</span> Uso del Grupo
+                    </a>
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg font-medium text-slate-600 hover:bg-slate-200" data-target="sanciones">
+                        <span class="mr-3 text-lg">⚠️</span> Sanciones
+                    </a>
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg font-medium text-slate-600 hover:bg-slate-200" data-target="invitados">
+                        <span class="mr-3 text-lg">👥</span> Invitados
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="flex-1 p-6 sm:p-8 lg:p-12">
+            <div id="content-container">
+                <section id="home" class="content-section active">
+                    <div class="bg-white p-8 rounded-xl shadow-md border border-slate-200">
+                        <h2 class="text-3xl font-bold text-emerald-600 mb-4">Propósito del Grupo</h2>
+                        <p class="text-lg text-slate-600 leading-relaxed">
+                            Bienvenido al reglamento oficial de nuestro grupo de fútbol. El objetivo principal es organizar nuestros partidos de manera eficiente, promover el respeto mutuo entre todos los integrantes y, sobre todo, asegurar una experiencia positiva y agradable para cada jugador. Este espacio es para disfrutar del deporte que nos apasiona.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="respeto" class="content-section">
+                    <h2 class="text-3xl font-bold mb-6">1. 🤝 Respeto y Convivencia</h2>
+                     <p class="text-md text-slate-500 mb-6 max-w-2xl">Esta es la regla más importante. El buen ambiente depende de todos. Nos reunimos para jugar y pasar un buen rato, por lo que el respeto es la base de nuestro grupo.</p>
+                    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="font-bold text-lg mb-2">Cero Ofensas</h3>
+                            <p class="text-slate-600">Se exige respeto en todo momento: nada de insultos, burlas ni comentarios ofensivos.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="font-bold text-lg mb-2">Diálogo Primero</h3>
+                            <p class="text-slate-600">Las diferencias se resuelven con diálogo, no con confrontaciones.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="font-bold text-lg mb-2">Tolerancia Cero</h3>
+                            <p class="text-slate-600">Cualquier actitud discriminatoria será motivo de expulsión inmediata del grupo.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="organizacion" class="content-section">
+                    <h2 class="text-3xl font-bold mb-6">2. 📅 Organización de Partidos</h2>
+                    <p class="text-md text-slate-500 mb-6 max-w-2xl">Para que los partidos se desarrollen sin problemas, es fundamental seguir estas pautas de organización. La puntualidad y la confirmación son clave para respetar el tiempo de todos.</p>
+                    <ul class="space-y-4 text-slate-700">
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200"><strong>Horarios:</strong> Los partidos se organizan viernes y sábado hasta las 12:00 p.m.</li>
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200"><strong>Cupo Máximo:</strong> El límite es de 30 jugadores. Una vez completo, no se aceptan más inscripciones.</li>
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200"><strong>Confirmación:</strong> Para anotarse, se debe escribir claramente en el grupo. Ejemplo: “Raul confirmado”.</li>
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200"><strong>Ausencias:</strong> Quien confirme y no asista sin avisar, podrá perder prioridad en futuras convocatorias.</li>
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200"><strong>Puntualidad:</strong> Se ruega máxima puntualidad. Llegar al menos 10 minutos antes para comenzar a tiempo.</li>
+                    </ul>
+                </section>
+                
+                <section id="finanzas" class="content-section">
+                    <h2 class="text-3xl font-bold mb-6">3. 💰 Finanzas y Costos</h2>
+                    <p class="text-md text-slate-500 mb-6 max-w-2xl">La gestión del dinero debe ser transparente y justa para todos. Cumplir con los pagos a tiempo es esencial para poder reservar las canchas y mantener la organización.</p>
+                    <div class="space-y-4">
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="font-semibold text-lg mb-2">División de Costos</h3>
+                            <p class="text-slate-600">El costo de la cancha se divide equitativamente entre los jugadores confirmados.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="font-semibold text-lg mb-2">Plazo de Pago</h3>
+                            <p class="text-slate-600">Se debe realizar el pago al administrador designado a más tardar una hora antes del inicio del partido.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="font-semibold text-lg mb-2">Sin Pago no hay Juego</h3>
+                            <p class="text-slate-600">Quien no cumpla con el pago a tiempo no podrá participar en el partido.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="equipos" class="content-section">
+                    <h2 class="text-3xl font-bold mb-6">4. 👕 Equipos y Camisetas</h2>
+                    <p class="text-md text-slate-500 mb-6 max-w-2xl">La correcta identificación de los equipos es vital para el desarrollo del juego. Respetar el color asignado ayuda a evitar confusiones y mejora la dinámica en la cancha.</p>
+                    <ul class="list-disc list-inside space-y-3 pl-2 text-slate-600">
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200">Una vez confirmados los equipos y asignados los colores de camiseta, todos deben respetarlos.</li>
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200">No presentarse con el color indicado puede generar confusión y afectar el juego.</li>
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200">Si alguien tiene dificultad para conseguir el color asignado, debe avisar con anticipación.</li>
+                    </ul>
+                </section>
+
+                <section id="actitud" class="content-section">
+                    <h2 class="text-3xl font-bold mb-6">5. 🧘‍♂️ Participación y Actitud</h2>
+                    <p class="text-md text-slate-500 mb-6 max-w-2xl">Este es un grupo para todos los niveles. Fomentamos un ambiente de apoyo y camaradería donde lo más importante es participar y disfrutar del fútbol juntos.</p>
+                    <div class="grid gap-6 md:grid-cols-2">
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="font-bold text-lg mb-2">Inclusión Total</h3>
+                            <p class="text-slate-600">Todos tienen derecho a participar sin ser juzgados por su nivel de juego.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="font-bold text-lg mb-2">Juego Limpio</h3>
+                            <p class="text-slate-600">Se fomenta el compañerismo y el "fair play" dentro y fuera de la cancha.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 col-span-1 md:col-span-2">
+                            <h3 class="font-bold text-lg mb-2">Críticas Constructivas</h3>
+                            <p class="text-slate-600">Las críticas deben ser siempre constructivas, con buena intención y buscando mejorar el juego del equipo, no para señalar errores individuales de forma negativa.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="uso-grupo" class="content-section">
+                    <h2 class="text-3xl font-bold mb-6">6. 📢 Uso Adecuado del Grupo</h2>
+                    <p class="text-md text-slate-500 mb-6 max-w-2xl">Para mantener el chat limpio y enfocado en su propósito, es importante evitar contenido no relacionado con el fútbol. Así, la información importante no se pierde.</p>
+                    <ul class="list-disc list-inside space-y-3 pl-2 text-slate-600">
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200">El grupo es exclusivamente para temas relacionados con los partidos.</li>
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200">Se prohíbe el envío de cadenas, memes, contenido político o religioso.</li>
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200">Publicidad solo con autorización previa de los administradores.</li>
+                    </ul>
+                </section>
+
+                <section id="sanciones" class="content-section">
+                    <h2 class="text-3xl font-bold mb-6">7. ⚠️ Faltas y Sanciones</h2>
+                    <p class="text-md text-slate-500 mb-6 max-w-2xl">Para garantizar que las reglas se cumplan, existe un sistema de sanciones progresivo. El objetivo no es castigar, sino mantener el orden y el buen ambiente en el grupo.</p>
+                    <div class="flex flex-col md:flex-row md:space-x-4 space-y-4 md:space-y-0">
+                        <div class="flex-1 bg-white p-6 rounded-lg shadow-sm border border-yellow-300">
+                            <div class="flex items-center">
+                                <div class="bg-yellow-400 text-white rounded-full h-10 w-10 flex items-center justify-center font-bold text-xl">1</div>
+                                <h3 class="ml-4 font-bold text-lg text-yellow-700">Primera Falta</h3>
+                            </div>
+                            <p class="mt-2 text-slate-600">Se emitirá una advertencia formal por parte de los administradores.</p>
+                        </div>
+                        <div class="flex-1 bg-white p-6 rounded-lg shadow-sm border border-orange-300">
+                            <div class="flex items-center">
+                                <div class="bg-orange-500 text-white rounded-full h-10 w-10 flex items-center justify-center font-bold text-xl">2</div>
+                                <h3 class="ml-4 font-bold text-lg text-orange-700">Segunda Falta</h3>
+                            </div>
+                            <p class="mt-2 text-slate-600">El jugador será suspendido y no podrá participar en el siguiente partido.</p>
+                        </div>
+                        <div class="flex-1 bg-white p-6 rounded-lg shadow-sm border border-red-300">
+                            <div class="flex items-center">
+                                <div class="bg-red-600 text-white rounded-full h-10 w-10 flex items-center justify-center font-bold text-xl">3</div>
+                                <h3 class="ml-4 font-bold text-lg text-red-700">Tercera Falta</h3>
+                            </div>
+                            <p class="mt-2 text-slate-600">Expulsión del grupo, sujeto a la decisión final de los administradores.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="invitados" class="content-section">
+                    <h2 class="text-3xl font-bold mb-6">8. 👥 Invitados y Nuevos Miembros</h2>
+                    <p class="text-md text-slate-500 mb-6 max-w-2xl">El grupo puede crecer, pero siempre de forma ordenada. Estas reglas nos ayudan a gestionar la llegada de nuevos jugadores y a mantener la buena dinámica que nos caracteriza.</p>
+                     <ul class="space-y-4 text-slate-700">
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200"><strong>Invitados Ocasionales:</strong> Los jugadores pueden traer invitados, pero deben informar a los administradores con antelación.</li>
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200"><strong>Responsabilidad:</strong> El anfitrión es responsable de que su invitado conozca y respete este reglamento.</li>
+                        <li class="bg-white p-4 rounded-md shadow-sm border border-slate-200"><strong>Nuevos Miembros:</strong> La admisión de nuevos miembros permanentes será evaluada y aprobada por los administradores.</li>
+                    </ul>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileNav = document.getElementById('mobile-nav');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            function switchTab(targetId) {
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                }
+                
+                const targetLink = document.querySelector(`.nav-link[data-target="${targetId}"]`);
+                if(targetLink) {
+                    targetLink.classList.add('active');
+                }
+                
+                if (mobileNav.value !== targetId) {
+                    mobileNav.value = targetId;
+                }
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('data-target');
+                    switchTab(targetId);
+                });
+            });
+            
+            mobileNav.addEventListener('change', function() {
+                const targetId = this.value;
+                switchTab(targetId);
+            });
+
+            switchTab('home');
+        });
+    </script>
+
+</body>
+</html>
